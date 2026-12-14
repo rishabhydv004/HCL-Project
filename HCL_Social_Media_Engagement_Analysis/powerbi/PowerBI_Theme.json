@@ -1,0 +1,15 @@
+{
+  "name": "HCL Social Media Engagement - Clean Blue",
+  "dataColors": ["#285F8F", "#56A3A6", "#E59B4A", "#7C6DB0", "#D56B6B", "#6A9B62", "#8C9AA7"],
+  "background": "#F4F6F8",
+  "foreground": "#18324B",
+  "tableAccent": "#285F8F",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{ "fontFamily": "Aptos", "fontSize": 12, "fontColor": { "solid": { "color": "#18324B" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#D3DCE4" } } }]
+      }
+    }
+  }
+}

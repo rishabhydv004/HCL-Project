@@ -1,0 +1,18 @@
+{
+  "dataset_type": "Synthetic / fictional training dataset",
+  "rows_read": 1657,
+  "duplicate_post_ids_removed": 12,
+  "deleted_or_non_active_rows_excluded": 18,
+  "invalid_datetime_rows_removed": 3,
+  "missing_required_dimension_rows_removed": 3,
+  "missing_metric_rows_removed": 6,
+  "negative_metric_rows_removed": 3,
+  "clean_rows_written": 1612,
+  "zero_view_rows_retained": 12,
+  "rows_with_defined_engagement_rate": 1600,
+  "viral_outliers_flagged_and_retained": 32,
+  "viral_outlier_upper_view_fence_iqr_log_scale": 140419.66,
+  "outlier_method": "1.5 x IQR upper fence applied to log1p(views); records flagged, not removed",
+  "engagement_rate_formula": "(likes + comments + shares + saves) / views * 100",
+  "zero_view_policy": "Retain row; engagement_rate_pct is blank/NULL because division by zero is undefined."
+}

@@ -1,0 +1,70 @@
+{
+  "dataset_type": "Synthetic / fictional training data; not actual platform analytics",
+  "clean_post_rows": 1612,
+  "posts_with_defined_engagement_rate": 1600,
+  "total_views": 41521947,
+  "total_engagements": 2732139,
+  "average_post_engagement_rate_pct": 6.3677,
+  "weighted_engagement_rate_pct": 6.58,
+  "viral_outlier_posts": 32,
+  "zero_view_posts": 12,
+  "best_posting_day": "Saturday",
+  "best_posting_day_average_er_pct": 7.5542,
+  "best_posting_day_sample_size": 242,
+  "best_posting_hour_24h": 20,
+  "best_posting_hour_average_er_pct": 8.9031,
+  "best_posting_hour_sample_size": 59,
+  "top_content_type": "Carousel",
+  "top_content_type_average_er_pct": 7.9433,
+  "content_type_ranking": [
+    {
+      "content_type": "Carousel",
+      "average_er_pct": 7.9433,
+      "posts": 213
+    },
+    {
+      "content_type": "Reel",
+      "average_er_pct": 7.5389,
+      "posts": 411
+    },
+    {
+      "content_type": "Short",
+      "average_er_pct": 6.7755,
+      "posts": 367
+    },
+    {
+      "content_type": "Image",
+      "average_er_pct": 5.1464,
+      "posts": 213
+    },
+    {
+      "content_type": "Video",
+      "average_er_pct": 4.5835,
+      "posts": 396
+    }
+  ],
+  "category_ranking": [
+    {
+      "category": "Entertainment",
+      "average_er_pct": 6.4048,
+      "posts": 765
+    },
+    {
+      "category": "Sports",
+      "average_er_pct": 6.3337,
+      "posts": 835
+    }
+  ],
+  "platform_ranking": [
+    {
+      "platform": "Instagram",
+      "average_er_pct": 6.4169,
+      "posts": 723
+    },
+    {
+      "platform": "YouTube",
+      "average_er_pct": 6.3271,
+      "posts": 877
+    }
+  ]
+}

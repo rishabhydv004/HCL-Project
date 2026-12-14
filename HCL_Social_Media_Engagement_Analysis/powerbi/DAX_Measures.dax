@@ -1,0 +1,88 @@
+/*
+Power BI measures for the Social Media Engagement Analysis project.
+Table names follow the CSV names in data/powerbi_model.
+After import, rename tables if your Power BI import names differ.
+*/
+
+Total Posts =
+COUNTROWS ( FactSocialPosts )
+
+Posts With Valid ER =
+CALCULATE (
+    COUNTROWS ( FactSocialPosts ),
+    NOT ISBLANK ( FactSocialPosts[engagement_rate_pct] )
+)
+
+Total Views =
+SUM ( FactSocialPosts[views] )
+
+Total Likes =
+SUM ( FactSocialPosts[likes] )
+
+Total Comments =
+SUM ( FactSocialPosts[comments] )
+
+Total Shares =
+SUM ( FactSocialPosts[shares] )
+
+Total Saves =
+SUM ( FactSocialPosts[saves] )
+
+Total Engagements =
+SUM ( FactSocialPosts[engagement_count] )
+
+Average Post Engagement Rate % =
+AVERAGE ( FactSocialPosts[engagement_rate_pct] )
+
+Weighted Engagement Rate % =
+DIVIDE ( [Total Engagements], [Total Views], BLANK () ) * 100
+
+Average Views Per Post =
+DIVIDE ( [Total Views], [Total Posts], BLANK () )
+
+Viral Outlier Posts =
+CALCULATE (
+    COUNTROWS ( FactSocialPosts ),
+    FactSocialPosts[is_viral_outlier] = "Y"
+)
+
+Zero View Posts =
+CALCULATE ( COUNTROWS ( FactSocialPosts ), FactSocialPosts[views] = 0 )
+
+Content Type Rank =
+RANKX (
+    ALL ( DimContent[content_type] ),
+    [Average Post Engagement Rate %],
+    ,
+    DESC,
+    DENSE
+)
+
+Best Posting Day =
+VAR BestDayTable =
+    TOPN (
+        1,
+        FILTER (
+            ADDCOLUMNS (
+                ALL ( DimDate[day_name] ),
+                "PostCount", CALCULATE ( [Posts With Valid ER] )
+            ),
+            [PostCount] >= 50
+        ),
+        [Average Post Engagement Rate %], DESC
+    )
+RETURN
+    CONCATENATEX ( BestDayTable, DimDate[day_name], ", " )
+
+Best Posting Hour =
+VAR HourTable =
+    FILTER (
+        ADDCOLUMNS (
+            ALL ( FactSocialPosts[post_hour] ),
+            "PostCount", CALCULATE ( [Posts With Valid ER] )
+        ),
+        [PostCount] >= 25
+    )
+VAR BestHourTable = TOPN ( 1, HourTable, [Average Post Engagement Rate %], DESC )
+RETURN
+    CONCATENATEX ( BestHourTable, FORMAT ( FactSocialPosts[post_hour], "00" ) & ":00", ", " )
